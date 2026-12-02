@@ -5,8 +5,8 @@ A PCM synthesizer for the Cardputer ADV with .spack format support
 
 ## Hardware Limitations
 The ESP32S3 is quite fast and can do pretty much anything, but the Cardputer has a limitation, lack of PSRAM, meaning that we cannot allocate samples in memory.
-So, the workaround is to use MMAP (Memory map) Where, instead of having the samples in sd card,  we generate one big .spack wich contains all of the samples. Then its burned into flash and ready to use.
-Since we utilize flash, and the StampS3A has 8MB, we are left for around ~6MB for sample data (could be more, i havent checked :p)
+The workaround is to use MMAP (Memory map) Where, instead of having the samples in sd card, generate one big .spack wich contains all of the samples. Then its burned into flash and ready to use.
+Since we utilize flash, and the StampS3A has 8MB, we are left for around ~6MB for sample data
 
 ## How to make my own Sample packs?
 Its quite simple, you need to use [PCM-MCU-C ](https://github.com/Mejolov24/PCM-MCU-C), wich will take your audio files and pack them in various ways.
@@ -55,10 +55,8 @@ The Trailer's sample pack can be found under /sample_packs/song_specific/you've_
 
 ## Toolchain
 This firmware is built around a small ecosystem of music related software/libraries that i made:
-* [SynthCore](https://github.com/Mejolov24/SynthCore)
-Freestanding lightweight library for multi voice pcm playback
-* [SynthCore-Midi](https://github.com/Mejolov24/SynthCore-Midi)
-Synthcore extension for midi
+* [SynthCore-PCM](https://github.com/Mejolov24/SynthCore-PCM)
+Freestanding lightweight library for multi voice PCM playback
 * [SynthTracer](https://github.com/Mejolov24/SynthTracer)
 tool for visualizing serial channel output and sending midi through serial.
 * [PCM-MCU-C](https://github.com/Mejolov24/PCM-MCU-C)
