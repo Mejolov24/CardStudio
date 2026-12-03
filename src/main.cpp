@@ -17,8 +17,9 @@
 #include "logo.h"
 #include "boot_chime_sample.h"
 
-#include <SynthCore.h>
-#include <SynthCore_Midi.h>
+#include <SynthCore_PCM.h>
+
+#include <SC_PCM_Midi.h>
 #include <MidiParser.h>
 #include <MidiSD.h>
 
@@ -31,10 +32,11 @@ M5CADVKeyCB keyHandler;
 M5SDE sdex;
 M5Menu menu;
 FMU fmu;
-SynthCore synthcore;
+SynthCore_PCM synthcore;
+SC_PCM_Midi synth;
 MidiParser mp;
 MidiSD midi_sd;
-SynthCoreMidi synth;
+
 
 bool at_settings = false;
 bool at_sd = false;

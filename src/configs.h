@@ -2,8 +2,8 @@
 #include <M5Menu.h>
 #include <M5SDE.h>
 #include <M5Unified.h>
-#include <SynthCore.h>
-#include <SynthCore_Midi.h>
+#include <SynthCore_PCM.h>
+#include <SC_PCM_Midi.h>
 
 #define SD_SPI_SCK_PIN  40
 #define SD_SPI_MISO_PIN 39
@@ -23,8 +23,8 @@
 extern void stopAllVoices();
 extern void open_sd();
 
-extern SynthCore synthcore;
-extern SynthCoreMidi synth;
+extern SynthCore_PCM synthcore;
+extern SC_PCM_Midi synth;
 
 uint8_t volume = 50;
 uint8_t base_note = 69;
@@ -398,9 +398,9 @@ M5Menu::Menu MainMenu = {3, MainSettings};
 
 
 void UpdateVirtualOverrides(){
-    SynthCoreMidi::MidiChannelParameters parameters = synth.GetChannelParameters(channel_override_index);
-    SynthCore::ChannelParameters* core_parameters = &parameters.parameters;
-    SynthCoreMidi::ChannelOverride* overrides = &parameters.override_parameters;
+    SC_PCM_Midi::MidiChannelParameters parameters = synth.GetChannelParameters(channel_override_index);
+    SynthCore_PCM::ChannelParameters* core_parameters = &parameters.parameters;
+    SC_PCM_Midi::ChannelOverride* overrides = &parameters.override_parameters;
 
     virtual_instrument_override = overrides->instrument_override;
     virtual_sustain_override = overrides->sustain_override;
@@ -422,9 +422,9 @@ void UpdateVirtualOverrides(){
 }
 
 void HandleUIOverrides(){
-    SynthCoreMidi::MidiChannelParameters parameters = synth.GetChannelParameters(channel_override_index);
-    SynthCore::ChannelParameters* core_parameters = &parameters.parameters;
-    SynthCoreMidi::ChannelOverride* overrides = &parameters.override_parameters;
+    SC_PCM_Midi::MidiChannelParameters parameters = synth.GetChannelParameters(channel_override_index);
+    SynthCore_PCM::ChannelParameters* core_parameters = &parameters.parameters;
+    SC_PCM_Midi::ChannelOverride* overrides = &parameters.override_parameters;
 
     if (previous_channel_override_index != channel_override_index){
         UpdateVirtualOverrides();
